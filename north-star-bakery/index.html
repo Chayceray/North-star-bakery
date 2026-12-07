@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="North Star Bakery is a neighborhood bakery making fresh, handmade breads, pastries, and cakes.">
+  <title>North Star Bakery | Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header>
+    <img src="images/bakery-logo.png" alt="North Star Bakery logo: a star above a loaf of bread">
+    <h1>Welcome to North Star Bakery</h1>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Fresh From Our Neighborhood Oven</h2>
+      <p>Welcome! We are a family-run bakery that bakes everything by hand, every morning. Whether you are grabbing a loaf on your commute, picking up pastries for the family, or planning an event, we are glad you stopped by.</p>
+      <figure>
+        <img src="images/bakery-storefront.jpg" alt="The North Star Bakery storefront with a bright awning and fresh bread displayed in the front window">
+        <figcaption>Our storefront is open to neighbors, commuters, and families every day.</figcaption>
+      </figure>
+      <h3>Hear a Welcome From Our Bakers</h3>
+      <audio controls>
+        <source src="audio/bakery-welcome.mp3" type="audio/mpeg">
+        <p>Your browser does not support the audio element. This is a short welcome message from the North Star Bakery team, thanking visitors for supporting a small neighborhood bakery. <a href="audio/bakery-welcome.mp3">Download the audio file</a>.</p>
+      </audio>
+    </section>
+
+    <div class="two-col">
+    <section>
+      <h2>What We're Known For</h2>
+      <ul>
+        <li>Slow-fermented sourdough and crusty artisan breads</li>
+        <li>Buttery, flaky pastries baked fresh each morning</li>
+        <li>Custom celebration cakes for birthdays, weddings, and events</li>
+        <li>Pre-orders for holidays, parties, and catering</li>
+      </ul>
+      <p>Browse everything we make on our <a href="products.html">products page</a>.</p>
+    </section>
+
+    <section>
+      <h2>Featured Item of the Week</h2>
+      <picture>
+        <source media="(min-width: 800px)" srcset="images/bakery-feature-large.jpg">
+        <source media="(max-width: 799px)" srcset="images/bakery-feature-small.jpg">
+        <img src="images/bakery-feature-small.jpg" alt="A freshly baked seasonal loaf cooling on a wooden rack, this week's featured item">
+      </picture>
+      <h3>Seasonal Harvest Loaf</h3>
+      <p>This week's featured bread is made with whole-grain flour, toasted seeds, and a touch of local honey. Pre-order yours to guarantee a loaf.</p>
+      <p><a class="button-link" href="contact.html">Place a pre-order request</a></p>
+    </section>
+    </div>
+
+    <section>
+      <h2>Hours and Location</h2>
+      <address>
+        North Star Bakery<br>
+        123 Main Street<br>
+        Your Town, ST 00000
+      </address>
+      <p>Tuesday to Saturday: 7:00 AM to 5:00 PM<br>
+      Sunday: 8:00 AM to 2:00 PM<br>
+      Monday: Closed</p>
+    </section>
+  </main>
+
+  <footer>
+    <nav aria-label="Footer navigation">
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <p>&copy; 2026 North Star Bakery. Baked with care in our community.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,382 @@
+/* =========================================================
+   North Star Bakery - shared stylesheet (all pages)
+   Mobile-first: base styles are for small screens.
+   The media query at the bottom adjusts layout for wider screens.
+   ========================================================= */
+
+/* ---------- Design tokens ----------
+   Colors (3 main colors):
+     Espresso  #3B2A1F  - text, header/footer background, buttons
+     Cream     #FBF6EE  - page background, text on dark areas
+     Wheat     #D9A441  - accent: borders, highlights, active nav
+   Fonts (2 families):
+     Lora (serif)        - headings
+     Source Sans 3 (sans) - body text, nav, forms
+------------------------------------- */
+:root {
+  --espresso: #3B2A1F;
+  --cream: #FBF6EE;
+  --wheat: #D9A441;
+
+  --font-heading: "Lora", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+
+  --radius: 8px;
+  --max-width: 70rem;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--cream);
+  color: var(--espresso);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+img,
+video,
+picture {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------- Typography / hierarchy ---------- */
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  line-height: 1.25;
+  margin: 0 0 var(--space-sm);
+}
+
+h1 {
+  font-size: 1.9rem;
+}
+
+h2 {
+  font-size: 1.5rem;
+  padding-bottom: var(--space-xs);
+  border-bottom: 3px solid var(--wheat);
+}
+
+h3 {
+  font-size: 1.2rem;
+  margin-top: var(--space-md);
+}
+
+p,
+ul,
+address {
+  margin: 0 0 var(--space-sm);
+}
+
+address {
+  font-style: normal;
+}
+
+li {
+  margin-bottom: 0.35rem;
+}
+
+a {
+  color: var(--espresso);
+  font-weight: 600;
+  text-decoration-color: var(--wheat);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+a:hover,
+a:focus {
+  text-decoration-color: var(--espresso);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--wheat);
+  outline-offset: 2px;
+}
+
+/* ---------- Header ---------- */
+header {
+  background-color: var(--espresso);
+  color: var(--cream);
+  padding: var(--space-md) var(--space-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  text-align: center;
+  border-bottom: 6px solid var(--wheat);
+}
+
+header img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+}
+
+header h1 {
+  margin: 0;
+}
+
+/* ---------- Navigation (header + footer) ---------- */
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-xs);
+}
+
+nav li {
+  margin: 0;
+}
+
+nav a {
+  display: block;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius);
+  color: var(--cream);
+  text-decoration: none;
+  border: 2px solid transparent;
+}
+
+nav a:hover,
+nav a:focus {
+  border-color: var(--wheat);
+}
+
+nav a[aria-current="page"] {
+  background-color: var(--wheat);
+  color: var(--espresso);
+}
+
+/* ---------- Main content ---------- */
+main {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-md) var(--space-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+section {
+  background-color: #ffffff;
+  border: 1px solid rgba(59, 42, 31, 0.15);
+  border-top: 6px solid var(--wheat);
+  border-radius: var(--radius);
+  padding: var(--space-md);
+}
+
+figure {
+  margin: 0 0 var(--space-sm);
+}
+
+figure img,
+section > img,
+picture img {
+  border-radius: var(--radius);
+}
+
+figcaption {
+  font-size: 0.95rem;
+  font-style: italic;
+  margin-top: var(--space-xs);
+}
+
+audio {
+  width: 100%;
+}
+
+/* ---------- Flexible rows of cards (products, team, two-column) ---------- */
+.card-row,
+.two-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.card-row > *,
+.two-col > * {
+  flex: 1 1 0;
+  margin: 0;
+}
+
+/* Team cards on the About page */
+.team {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.team article {
+  flex: 1 1 0;
+  background-color: var(--cream);
+  border-left: 5px solid var(--wheat);
+  border-radius: var(--radius);
+  padding: var(--space-sm);
+}
+
+.team article h3 {
+  margin-top: 0;
+}
+
+/* Call-to-action link styled as a button */
+.button-link {
+  display: inline-block;
+  background-color: var(--espresso);
+  color: var(--cream);
+  text-decoration: none;
+  padding: 0.7rem 1.2rem;
+  border-radius: var(--radius);
+}
+
+.button-link:hover,
+.button-link:focus {
+  background-color: var(--wheat);
+  color: var(--espresso);
+}
+
+/* ---------- Forms ---------- */
+form fieldset {
+  border: 2px solid var(--wheat);
+  border-radius: var(--radius);
+  padding: var(--space-sm) var(--space-md);
+  margin: 0 0 var(--space-md);
+}
+
+legend {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding: 0 var(--space-xs);
+}
+
+label {
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.6rem;
+  font: inherit;
+  color: var(--espresso);
+  background-color: #ffffff;
+  border: 1px solid var(--espresso);
+  border-radius: var(--radius);
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+button {
+  font: inherit;
+  font-weight: 600;
+  padding: 0.7rem 1.4rem;
+  border-radius: var(--radius);
+  border: 2px solid var(--espresso);
+  cursor: pointer;
+}
+
+button[type="submit"] {
+  background-color: var(--espresso);
+  color: var(--cream);
+}
+
+button[type="reset"] {
+  background-color: var(--cream);
+  color: var(--espresso);
+}
+
+button:hover,
+button:focus {
+  border-color: var(--wheat);
+}
+
+/* ---------- Footer ---------- */
+footer {
+  background-color: var(--espresso);
+  color: var(--cream);
+  text-align: center;
+  padding: var(--space-md) var(--space-sm);
+  border-top: 6px solid var(--wheat);
+}
+
+footer p {
+  margin: var(--space-sm) 0 0;
+  font-size: 0.95rem;
+}
+
+/* =========================================================
+   Larger screens (tablet and desktop, 48em = 768px and up)
+   ========================================================= */
+@media (min-width: 48em) {
+  body {
+    font-size: 1.125rem;
+  }
+
+  h1 {
+    font-size: 2.4rem;
+  }
+
+  h2 {
+    font-size: 1.75rem;
+  }
+
+  /* Header: logo + title on the left, nav on the right */
+  header {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    text-align: left;
+    padding: var(--space-md) var(--space-lg);
+  }
+
+  header h1 {
+    flex: 1;
+  }
+
+  main {
+    padding: var(--space-lg);
+    gap: var(--space-lg);
+  }
+
+  section {
+    padding: var(--space-lg);
+  }
+
+  /* Stacked cards become side-by-side rows */
+  .card-row,
+  .two-col,
+  .team {
+    flex-direction: row;
+    align-items: stretch;
+  }
+}
