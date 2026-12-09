@@ -9,6 +9,7 @@
      Espresso  #3B2A1F  - text, header/footer background, buttons
      Cream     #FBF6EE  - page background, text on dark areas
      Wheat     #D9A441  - accent: borders, highlights, active nav
+     Error red #A12A1A  - only for form validation messages (added in Touchstone 4)
    Fonts (2 families):
      Lora (serif)        - headings
      Source Sans 3 (sans) - body text, nav, forms
@@ -318,6 +319,128 @@ button[type="reset"] {
 button:hover,
 button:focus {
   border-color: var(--wheat);
+}
+
+/* ---------- Favorites feature (Products page) ---------- */
+li[data-product] {
+  margin-bottom: 0.75rem;
+}
+
+.fav-button {
+  display: inline-block;
+  margin-left: 0.4rem;
+  vertical-align: middle;
+}
+
+.fav-button,
+.remove-button {
+  padding: 0.35rem 0.8rem;
+  font-size: 0.95rem;
+  background-color: var(--cream);
+  color: var(--espresso);
+  border: 2px solid var(--wheat);
+}
+
+.fav-button[aria-pressed="true"] {
+  background-color: var(--wheat);
+  border-color: var(--wheat);
+}
+
+.favorites-list {
+  list-style: none;
+  padding: 0;
+}
+
+.favorites-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-sm);
+  background-color: var(--cream);
+  border-left: 5px solid var(--wheat);
+  border-radius: var(--radius);
+}
+
+.favorites-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* ---------- Contact page: favorites helper + validation ---------- */
+.favorites-helper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  background-color: var(--cream);
+  border: 2px dashed var(--wheat);
+  border-radius: var(--radius);
+  padding: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.favorites-helper[hidden] {
+  display: none;
+}
+
+.favorites-helper p {
+  margin: 0;
+}
+
+.favorites-helper button {
+  background-color: var(--wheat);
+  color: var(--espresso);
+}
+
+.welcome-back:empty {
+  display: none;
+}
+
+.welcome-back {
+  font-weight: 600;
+}
+
+/* Error red is the 4th color, used only for validation messages */
+.error-message {
+  display: block;
+  color: #A12A1A;
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-top: 0.25rem;
+}
+
+.error-message:not(:empty)::before {
+  content: "⚠ ";
+}
+
+.field-invalid {
+  border: 2px solid #A12A1A;
+  background-color: #FFF5F3;
+}
+
+.form-status:empty {
+  display: none;
+}
+
+.form-status {
+  padding: var(--space-sm);
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+
+.form-status-error {
+  color: #A12A1A;
+  border: 2px solid #A12A1A;
+}
+
+.form-status-success {
+  background-color: var(--cream);
+  border: 2px solid var(--wheat);
 }
 
 /* ---------- Footer ---------- */

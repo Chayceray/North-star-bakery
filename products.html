@@ -40,9 +40,9 @@
       <img src="images/bakery-bread.jpg" alt="An assortment of freshly baked rustic breads arranged on a wooden counter">
       <p>Handmade loaves baked daily with simple ingredients.</p>
       <ul>
-        <li><strong>Sourdough Loaf:</strong> tangy and crusty. Price range: $7 to $9.</li>
-        <li><strong>Whole Wheat Sandwich Loaf:</strong> soft and hearty. Price range: $6 to $8.</li>
-        <li><strong>Baguette:</strong> light with a crackling crust. Price range: $4 to $5.</li>
+        <li data-product="sourdough"><strong>Sourdough Loaf:</strong> tangy and crusty. Price range: $7 to $9.</li>
+        <li data-product="wheat-loaf"><strong>Whole Wheat Sandwich Loaf:</strong> soft and hearty. Price range: $6 to $8.</li>
+        <li data-product="baguette"><strong>Baguette:</strong> light with a crackling crust. Price range: $4 to $5.</li>
       </ul>
     </section>
 
@@ -50,9 +50,9 @@
       <h2>Pastries</h2>
       <p>Flaky, buttery, and made fresh each morning.</p>
       <ul>
-        <li><strong>Butter Croissant:</strong> laminated by hand. Price range: $3 to $4.</li>
-        <li><strong>Seasonal Fruit Danish:</strong> topped with local fruit. Price range: $4 to $5.</li>
-        <li><strong>Cinnamon Roll:</strong> warm, with cream cheese icing. Price range: $4 to $6.</li>
+        <li data-product="croissant"><strong>Butter Croissant:</strong> laminated by hand. Price range: $3 to $4.</li>
+        <li data-product="danish"><strong>Seasonal Fruit Danish:</strong> topped with local fruit. Price range: $4 to $5.</li>
+        <li data-product="cinnamon-roll"><strong>Cinnamon Roll:</strong> warm, with cream cheese icing. Price range: $4 to $6.</li>
       </ul>
     </section>
 
@@ -60,13 +60,23 @@
       <h2>Cakes</h2>
       <p>Celebration cakes made to order for birthdays, weddings, and community events.</p>
       <ul>
-        <li><strong>Classic Layer Cake:</strong> vanilla, chocolate, or lemon. Price range: $35 to $55.</li>
-        <li><strong>Custom Event Cake:</strong> designed with you. Price range: $60 to $150.</li>
-        <li><strong>Mini Cakes and Cupcakes:</strong> sold by the half dozen or dozen. Price range: $15 to $40.</li>
+        <li data-product="layer-cake"><strong>Classic Layer Cake:</strong> vanilla, chocolate, or lemon. Price range: $35 to $55.</li>
+        <li data-product="event-cake"><strong>Custom Event Cake:</strong> designed with you. Price range: $60 to $150.</li>
+        <li data-product="mini-cakes"><strong>Mini Cakes and Cupcakes:</strong> sold by the half dozen or dozen. Price range: $15 to $40.</li>
       </ul>
     </section>
 
     </div>
+
+    <section id="favorites" aria-labelledby="favorites-heading">
+      <h2 id="favorites-heading">My Favorites</h2>
+      <p id="favorites-count" aria-live="polite">Turn on JavaScript to save your favorite items.</p>
+      <ul id="favorites-list" class="favorites-list"></ul>
+      <p id="favorites-actions" class="favorites-actions" hidden>
+        <a class="button-link" href="contact.html">Pre-order my favorites</a>
+        <button type="button" id="clear-favorites" class="remove-button">Clear all</button>
+      </p>
+    </section>
 
     <section>
       <h2>Ready to Order?</h2>
@@ -86,5 +96,6 @@
     </nav>
     <p>&copy; 2026 North Star Bakery. Baked with care in our community.</p>
   </footer>
+  <script src="js/main.js"></script>
 </body>
 </html>

@@ -28,16 +28,25 @@
     <section>
       <h2>Inquiry and Pre-Order Request</h2>
       <p>Fields marked with an asterisk (*) are required. We will reply by email to confirm your request.</p>
-      <form action="#" method="post">
+      <p id="welcome-back" class="welcome-back" aria-live="polite"></p>
+
+      <div id="favorites-helper" class="favorites-helper" hidden>
+        <p id="helper-count"></p>
+        <button type="button" id="use-favorites">Add my favorites to this order</button>
+      </div>
+
+      <form id="preorder-form" action="#" method="post">
         <fieldset>
           <legend>Your Information</legend>
           <p>
             <label for="name">Name *</label><br>
-            <input type="text" id="name" name="name" required minlength="2" maxlength="60" autocomplete="name">
+            <input type="text" id="name" name="name" required minlength="2" maxlength="60" autocomplete="name" aria-describedby="name-error">
+            <span id="name-error" class="error-message" aria-live="polite"></span>
           </p>
           <p>
             <label for="email">Email *</label><br>
-            <input type="email" id="email" name="email" required autocomplete="email">
+            <input type="email" id="email" name="email" required autocomplete="email" aria-describedby="email-error">
+            <span id="email-error" class="error-message" aria-live="polite"></span>
           </p>
         </fieldset>
 
@@ -45,20 +54,23 @@
           <legend>Your Request</legend>
           <p>
             <label for="request-type">Request type *</label><br>
-            <select id="request-type" name="request-type" required>
+            <select id="request-type" name="request-type" required aria-describedby="request-type-error">
               <option value="">Select one</option>
               <option value="preorder">Pre-order</option>
               <option value="event">Event or catering inquiry</option>
               <option value="question">General question</option>
             </select>
+            <span id="request-type-error" class="error-message" aria-live="polite"></span>
           </p>
           <p>
-            <label for="pickup-date">Pickup date (for pre-orders)</label><br>
-            <input type="date" id="pickup-date" name="pickup-date">
+            <label for="pickup-date">Pickup date (required for pre-orders; closed Mondays)</label><br>
+            <input type="date" id="pickup-date" name="pickup-date" aria-describedby="pickup-date-error">
+            <span id="pickup-date-error" class="error-message" aria-live="polite"></span>
           </p>
           <p>
             <label for="item-details">Item details *</label><br>
-            <textarea id="item-details" name="item-details" rows="5" cols="40" required minlength="10" maxlength="500" placeholder="Example: 2 Signature Loaves and 6 butter croissants"></textarea>
+            <textarea id="item-details" name="item-details" rows="5" cols="40" required minlength="10" maxlength="500" placeholder="Example: 2 Signature Loaves and 6 butter croissants" aria-describedby="item-details-error"></textarea>
+            <span id="item-details-error" class="error-message" aria-live="polite"></span>
           </p>
           <p>
             <label for="allergies">Allergy notes (if applicable)</label><br>
@@ -70,6 +82,7 @@
           <button type="submit">Send Request</button>
           <button type="reset">Clear Form</button>
         </p>
+        <p id="form-status" class="form-status" role="status"></p>
       </form>
     </section>
 
@@ -111,5 +124,6 @@
     </nav>
     <p>&copy; 2026 North Star Bakery. Baked with care in our community.</p>
   </footer>
+  <script src="js/main.js"></script>
 </body>
 </html>
